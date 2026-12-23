@@ -64,9 +64,10 @@ jobs:
             echo "::set-output name=updated::0"
           fi
 
-      - uses: gautamkrishnar/keepalive-workflow@master
-        with:
-          commit_message: "[proj] keepalive-workflow auto commit"
+      - name: Re-enable this workflow
+  env:
+    GH_TOKEN: ${{ github.token }}
+  run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/cron.yml/enable"
     outputs:
       updated: ${{ steps.check.outputs.updated }}
 
